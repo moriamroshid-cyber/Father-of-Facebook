@@ -1,0 +1,64 @@
+import React from 'react';
+import { View, Text, StyleSheet, FlatList, Image } from 'react-native';
+
+// 1. Mock Data (This would normally come from your database)
+const POST_DATA = [
+  {
+    id: '1',
+    user: 'Alice Johnson',
+    avatar: 'https://via.placeholder.com/50',
+    content: 'Just started building my first social media app today! 🚀',
+    likes: 142,
+  },
+  {
+    id: '2',
+    user: 'Bob Smith',
+    avatar: 'https://via.placeholder.com/50',
+    content: 'Does anyone have good recommendations for learning React Native?',
+    likes: 34,
+  },
+];
+
+// 2. The Post Component (How a single post looks)
+const Post = ({ user, content, likes, avatar }) => (
+  <View style={styles.postContainer}>
+    <View style={styles.header}>
+      <Image source={{ uri: avatar }} style={styles.avatar} />
+      <Text style={styles.username}>{user}</Text>
+    </View>
+    <Text style={styles.content}>{content}</Text>
+    <View style={styles.footer}>
+      <Text style={styles.likes}>👍 {likes} Likes</Text>
+    </View>
+  </View>
+);
+
+// 3. The Main App Screen (Putting it all together)
+export default function App() {
+  return (
+    <View style={styles.container}>
+      <View style={styles.navbar}>
+        <Text style={styles.navTitle}>MySocialApp</Text>
+      </View>
+      <FlatList
+        data={POST_DATA}
+        renderItem={({ item }) => <Post {...item} />}
+        keyExtractor={item => item.id}
+      />
+    </View>
+  );
+}
+
+// 4. The Styling (Making it look good)
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: '#f0f2f5' },
+  navbar: { padding: 20, backgroundColor: '#1877f2', alignItems: 'center' },
+  navTitle: { color: '#fff', fontSize: 20, fontWeight: 'bold', marginTop: 20 },
+  postContainer: { backgroundColor: '#fff', margin: 10, padding: 15, borderRadius: 8 },
+  header: { flexDirection: 'row', alignItems: 'center', marginBottom: 10 },
+  avatar: { width: 40, height: 40, borderRadius: 20, marginRight: 10 },
+  username: { fontWeight: 'bold', fontSize: 16 },
+  content: { fontSize: 15, marginBottom: 10, color: '#050505' },
+  footer: { borderTopWidth: 1, borderColor: '#eee', paddingTop: 10 },
+  likes: { color: '#606770', fontWeight: '500' },
+});
